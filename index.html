@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dra. Polyana Flores — Ginecologista em Florianópolis</title>
+  <meta name="description" content="Ginecologista em Florianópolis com atendimento humanizado para todas as fases da vida da mulher. Pré-natal, obstetrícia e ginecologia geral. Agende pelo WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --branco: #FFFFFF;
+      --rose: #F8EAEA;
+      --rose-md: #EFD5D5;
+      --bege: #F7F1EA;
+      --bege-md: #EDE3D4;
+      --dourado: #C4A35A;
+      --dourado-cl: #DFC07A;
+      --escuro: #2A2020;
+      --medio: #5A4A4A;
+      --suave: #8A7272;
+      --verde: #25D366;
+      --r: 18px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--branco);
+      color: var(--escuro);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    h1,h2,h3,h4 { font-family: 'Playfair Display', serif; }
+
+    /* NAV */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(196,163,90,0.12);
+      padding: 0 24px;
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--escuro);
+      line-height: 1.2;
+    }
+
+    .nav-logo span { display: block; font-size: 11px; font-family: 'Inter', sans-serif; font-weight: 400; color: var(--dourado); letter-spacing: 1px; }
+
+    .nav-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--verde);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 9px 18px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: opacity .2s;
+    }
+
+    .nav-cta:hover { opacity: .88; }
+    .nav-cta svg { width: 16px; height: 16px; }
+
+    /* HERO */
+    .hero {
+      min-height: 100svh;
+      background: linear-gradient(140deg, #FFF8F5 0%, var(--rose) 55%, #FFF4EE 100%);
+      display: flex;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+      padding: 100px 24px 70px;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 560px; height: 560px;
+      background: radial-gradient(circle, rgba(196,163,90,0.14) 0%, transparent 70%);
+      top: -80px; right: -80px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 380px; height: 380px;
+      background: radial-gradient(circle, rgba(239,213,213,0.5) 0%, transparent 70%);
+      bottom: -60px; left: -60px;
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-wrap {
+      max-width: 1160px;
+      width: 100%;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 56px;
+      align-items: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      background: rgba(196,163,90,0.1);
+      border: 1px solid rgba(196,163,90,0.28);
+      color: var(--dourado);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: .6px;
+      margin-bottom: 22px;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.1rem, 4vw, 3.1rem);
+      font-weight: 700;
+      color: var(--escuro);
+      line-height: 1.2;
+      margin-bottom: 14px;
+      letter-spacing: -.5px;
+    }
+
+    .hero h1 em { font-style: italic; color: var(--dourado); }
+
+    .hero h2 {
+      font-family: 'Inter', sans-serif;
+      font-size: clamp(1rem, 1.7vw, 1.15rem);
+      font-weight: 400;
+      color: var(--medio);
+      line-height: 1.7;
+      margin-bottom: 18px;
+      max-width: 480px;
+    }
+
+    .hero-sub-crm {
+      font-size: 12.5px;
+      color: var(--suave);
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .hero-sub-crm::before { content: ''; width: 28px; height: 1px; background: var(--dourado); display: block; }
+
+    .btn-wpp {
+      display: inline-flex;
+      align-items: center;
+      gap: 11px;
+      background: linear-gradient(135deg, #25D366, #1CB954);
+      color: #fff;
+      font-family: 'Inter', sans-serif;
+      font-size: .97rem;
+      font-weight: 600;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      box-shadow: 0 8px 28px rgba(37,211,102,.32);
+      transition: transform .2s, box-shadow .2s;
+    }
+
+    .btn-wpp:hover { transform: translateY(-2px); box-shadow: 0 12px 36px rgba(37,211,102,.42); }
+    .btn-wpp svg { width: 20px; height: 20px; flex-shrink: 0; }
+
+    .hero-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 18px;
+    }
+
+    .chip {
+      font-size: 11.5px;
+      color: var(--medio);
+      background: rgba(255,255,255,.7);
+      border: 1px solid var(--bege-md);
+      padding: 4px 12px;
+      border-radius: 50px;
+    }
+
+    /* Foto hero */
+    .hero-foto {
+      position: relative;
+      display: flex;
+      justify-content: center;
+    }
+
+    .hero-foto-frame {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .hero-foto-frame::before {
+      content: '';
+      position: absolute;
+      inset: -14px -14px 0 14px;
+      background: linear-gradient(140deg, var(--rose-md), var(--bege-md));
+      border-radius: 36px 36px 110px 36px;
+    }
+
+    .hero-foto-frame img {
+      width: 100%;
+      height: 520px;
+      object-fit: cover;
+      object-position: center center;
+      border-radius: 32px 32px 90px 32px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 20px 56px rgba(42,32,32,.14);
+      display: block;
+    }
+
+    .hero-foto-frame img[src=""], .hero-foto-frame img:not([src]) { display: none; }
+
+    .hero-foto-placeholder {
+      width: 100%;
+      height: 520px;
+      border-radius: 32px 32px 90px 32px;
+      background: linear-gradient(160deg, var(--rose-md), var(--bege-md));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 12px; color: var(--suave); font-size: 13px;
+      position: relative; z-index: 1;
+      box-shadow: 0 20px 56px rgba(42,32,32,.14);
+    }
+
+    .hero-foto-placeholder .ini {
+      width: 90px; height: 90px; border-radius: 50%;
+      background: rgba(196,163,90,.18); border: 2px solid rgba(196,163,90,.35);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-size: 2rem; color: var(--dourado);
+    }
+
+    .float-card {
+      position: absolute;
+      background: #fff;
+      border-radius: 14px;
+      padding: 11px 16px;
+      box-shadow: 0 6px 24px rgba(42,32,32,.1);
+      z-index: 2;
+    }
+
+    .float-card.left { bottom: 48px; left: -18px; display: flex; align-items: center; gap: 10px; }
+    .float-card.right { top: 32px; right: -18px; text-align: center; }
+    .float-card .stars { color: #F4A435; font-size: 12px; letter-spacing: 1px; }
+    .float-card .ft { font-size: 11.5px; color: var(--medio); }
+    .float-card .ft strong { display: block; font-size: 13px; color: var(--escuro); }
+    .float-card .num { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 700; color: var(--dourado); line-height: 1; }
+    .float-card .lbl { font-size: 10px; color: var(--suave); margin-top: 2px; }
+
+    /* SEÇÕES */
+    section { padding: 80px 24px; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .label { font-size: 11.5px; font-weight: 600; letter-spacing: 2px; text-transform: uppercase; color: var(--dourado); margin-bottom: 12px; }
+    .titulo { font-size: clamp(1.6rem, 2.8vw, 2.3rem); font-weight: 600; color: var(--escuro); line-height: 1.3; margin-bottom: 14px; }
+    .sub { font-size: 1.02rem; color: var(--medio); max-width: 600px; line-height: 1.7; }
+    .tc { text-align: center; }
+    .tc .sub { margin: 0 auto; }
+
+    /* CONDIÇÕES */
+    .condicoes { background: var(--bege); }
+
+    .cond-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 48px;
+    }
+
+    .cond-card {
+      background: #fff;
+      border-radius: var(--r);
+      padding: 26px 22px;
+      border: 1px solid var(--bege-md);
+      box-shadow: 0 2px 10px rgba(42,32,32,.05);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      transition: transform .2s, box-shadow .2s;
+      cursor: default;
+    }
+
+    .cond-card:hover { transform: translateY(-4px); box-shadow: 0 10px 28px rgba(196,163,90,.15); }
+
+    .cond-icon { font-size: 1.9rem; }
+
+    .cond-titulo {
+      font-family: 'Playfair Display', serif;
+      font-size: .97rem;
+      font-weight: 600;
+      color: var(--escuro);
+      line-height: 1.3;
+    }
+
+    .cond-desc {
+      font-size: .83rem;
+      color: var(--suave);
+      line-height: 1.55;
+    }
+
+    .cond-cta {
+      margin-top: 40px;
+      background: var(--rose);
+      border-radius: var(--r);
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+
+    .cond-cta p {
+      font-size: 1rem;
+      color: var(--medio);
+      max-width: 520px;
+      line-height: 1.6;
+    }
+
+    .cond-cta p strong { color: var(--escuro); font-family: 'Playfair Display', serif; }
+
+    /* CONEXÃO */
+    .conexao {
+      background: linear-gradient(140deg, var(--escuro) 0%, #3A2A2A 100%);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .conexao::before {
+      content: '';
+      position: absolute;
+      width: 480px; height: 480px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,163,90,.1) 0%, transparent 70%);
+      top: -120px; right: -80px;
+      pointer-events: none;
+    }
+
+    .conexao .label { color: var(--dourado-cl); }
+    .conexao .titulo { color: #fff; max-width: 680px; }
+
+    .conexao-texto {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem;
+      font-style: italic;
+      color: rgba(255,255,255,.72);
+      max-width: 660px;
+      line-height: 1.8;
+      margin: 24px 0 40px;
+    }
+
+    .btn-outline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: transparent;
+      border: 1.5px solid rgba(196,163,90,.45);
+      color: var(--dourado-cl);
+      font-family: 'Inter', sans-serif;
+      font-size: .92rem;
+      font-weight: 500;
+      padding: 13px 26px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all .2s;
+    }
+
+    .btn-outline:hover { background: rgba(196,163,90,.12); border-color: var(--dourado); }
+
+    /* COMO FUNCIONA */
+    .como { background: var(--branco); }
+
+    .passos {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      margin-top: 56px;
+      position: relative;
+    }
+
+    .passos::before {
+      content: '';
+      position: absolute;
+      top: 35px;
+      left: calc(12.5% + 20px);
+      right: calc(12.5% + 20px);
+      height: 2px;
+      background: linear-gradient(90deg, var(--rose-md), var(--dourado-cl), var(--rose-md));
+    }
+
+    .passo {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      padding: 0 16px;
+      position: relative;
+    }
+
+    .passo-num {
+      width: 70px; height: 70px;
+      border-radius: 50%;
+      background: #fff;
+      border: 2px solid var(--dourado-cl);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem;
+      font-weight: 600;
+      color: var(--dourado);
+      margin-bottom: 22px;
+      position: relative;
+      z-index: 1;
+      box-shadow: 0 0 0 6px rgba(196,163,90,.06);
+    }
+
+    .passo h3 { font-size: 1rem; font-weight: 600; color: var(--escuro); margin-bottom: 8px; line-height: 1.3; }
+    .passo p { font-size: .84rem; color: var(--suave); line-height: 1.6; }
+
+    /* DIFERENCIAIS */
+    .diferenciais { background: var(--rose); }
+
+    .dif-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 18px;
+      margin-top: 48px;
+    }
+
+    .dif-card {
+      background: #fff;
+      border-radius: var(--r);
+      padding: 26px 22px;
+      display: flex; flex-direction: column; gap: 12px;
+      box-shadow: 0 2px 12px rgba(42,32,32,.06);
+      transition: transform .2s;
+    }
+
+    .dif-card:hover { transform: translateY(-3px); }
+
+    .dif-icon {
+      width: 48px; height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--rose), var(--bege));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.3rem;
+    }
+
+    .dif-card h3 { font-size: 1rem; font-weight: 600; color: var(--escuro); }
+    .dif-card p { font-size: .85rem; color: var(--suave); line-height: 1.6; }
+
+    /* DEPOIMENTOS */
+    .depoimentos { background: var(--branco); }
+
+    .numeros {
+      display: flex;
+      justify-content: center;
+      gap: 64px;
+      margin: 48px 0 60px;
+      flex-wrap: wrap;
+    }
+
+    .num-item { text-align: center; }
+    .num-item .n { font-family: 'Playfair Display', serif; font-size: 2.8rem; font-weight: 700; color: var(--dourado); line-height: 1; }
+    .num-item .nl { font-size: .82rem; color: var(--suave); margin-top: 5px; }
+
+    .dep-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 22px;
+    }
+
+    .dep-card {
+      background: var(--bege);
+      border-radius: var(--r);
+      padding: 30px 26px;
+      border: 1px solid var(--bege-md);
+      position: relative;
+    }
+
+    .dep-card::before {
+      content: '\201C';
+      position: absolute;
+      top: 16px; left: 22px;
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: var(--dourado-cl);
+      line-height: 1;
+      opacity: .35;
+    }
+
+    .dep-stars { color: #F4A435; font-size: 13px; letter-spacing: 2px; margin-bottom: 14px; }
+    .dep-texto { font-size: .93rem; color: var(--medio); line-height: 1.7; font-style: italic; margin-bottom: 18px; }
+    .dep-autora { display: flex; align-items: center; gap: 10px; }
+
+    .dep-avatar {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--rose-md), var(--bege-md));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 15px; flex-shrink: 0;
+    }
+
+    .dep-nome { font-size: .86rem; font-weight: 600; color: var(--escuro); }
+    .dep-desc { font-size: .76rem; color: var(--suave); }
+
+    .google-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: #fff;
+      border: 1px solid var(--bege-md);
+      border-radius: 50px;
+      padding: 9px 20px;
+      margin-top: 36px;
+      box-shadow: 0 2px 8px rgba(42,32,32,.05);
+    }
+
+    .google-badge .gs { color: #F4A435; font-size: 14px; }
+    .google-badge .gt { font-size: 12.5px; color: var(--medio); }
+    .google-badge .gt strong { color: var(--escuro); }
+
+    /* SOBRE */
+    .sobre { background: linear-gradient(140deg, var(--bege), var(--rose)); }
+
+    .sobre-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .sobre-foto img {
+      width: 100%;
+      height: 440px;
+      object-fit: cover;
+      object-position: center top;
+      border-radius: var(--r) var(--r) 70px var(--r);
+      box-shadow: 0 16px 48px rgba(42,32,32,.12);
+    }
+
+    .sobre-foto-ph {
+      width: 100%;
+      height: 440px;
+      border-radius: var(--r) var(--r) 70px var(--r);
+      background: linear-gradient(160deg, var(--rose-md), var(--bege-md));
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; color: var(--suave); font-size: 13px;
+      box-shadow: 0 16px 48px rgba(42,32,32,.12);
+    }
+
+    .crm-tag {
+      display: inline-block;
+      background: var(--dourado);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 5px 14px;
+      border-radius: 50px;
+      letter-spacing: .4px;
+      margin-top: 12px;
+    }
+
+    .sobre-info h2 { font-size: clamp(1.8rem, 3vw, 2.4rem); margin-bottom: 6px; }
+    .sobre-info .esp { font-size: .97rem; color: var(--dourado); font-weight: 500; margin-bottom: 22px; }
+
+    .formacao {
+      list-style: none;
+      display: flex; flex-direction: column; gap: 11px;
+      margin-bottom: 32px;
+    }
+
+    .formacao li {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: .9rem; color: var(--medio);
+    }
+
+    .formacao li::before { content: '✦'; color: var(--dourado); font-size: 9px; margin-top: 5px; flex-shrink: 0; }
+
+    /* FAQ */
+    .faq { background: var(--branco); }
+
+    .faq-lista {
+      max-width: 740px;
+      margin: 48px auto 0;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+
+    .faq-item {
+      background: var(--bege);
+      border-radius: var(--r);
+      border: 1px solid var(--bege-md);
+      overflow: hidden;
+    }
+
+    .faq-q {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 22px;
+      cursor: pointer;
+      user-select: none;
+      gap: 14px;
+    }
+
+    .faq-q h3 {
+      font-family: 'Inter', sans-serif;
+      font-size: .94rem;
+      font-weight: 600;
+      color: var(--escuro);
+    }
+
+    .faq-ico {
+      width: 28px; height: 28px;
+      border-radius: 50%;
+      background: rgba(196,163,90,.12);
+      border: 1px solid rgba(196,163,90,.28);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--dourado);
+      font-size: 18px;
+      flex-shrink: 0;
+      transition: transform .3s;
+    }
+
+    .faq-item.open .faq-ico { transform: rotate(45deg); }
+
+    .faq-a { max-height: 0; overflow: hidden; transition: max-height .35s ease; }
+    .faq-a-inner { padding: 0 22px 18px; font-size: .9rem; color: var(--medio); line-height: 1.7; }
+    .faq-item.open .faq-a { max-height: 300px; }
+
+    /* CTA FINAL */
+    .cta-final {
+      background: linear-gradient(140deg, #2A2020 0%, #3D2B2B 50%, #4A3232 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-final::before {
+      content: '';
+      position: absolute;
+      width: 650px; height: 650px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,163,90,.09) 0%, transparent 65%);
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+    }
+
+    .cta-final .label { color: var(--dourado-cl); }
+    .cta-final .titulo { color: #fff; max-width: 680px; margin: 0 auto 18px; }
+    .cta-final .desc { font-size: 1rem; color: rgba(255,255,255,.6); max-width: 500px; margin: 0 auto 42px; line-height: 1.7; }
+    .cta-final .sub2 { margin-top: 18px; font-size: 12px; color: rgba(255,255,255,.35); }
+
+    /* FOOTER */
+    footer {
+      background: #1A1212;
+      padding: 28px 24px;
+      text-align: center;
+      color: rgba(255,255,255,.3);
+      font-size: 11.5px;
+    }
+
+    footer a { color: rgba(255,255,255,.45); text-decoration: none; }
+
+    /* WPP FIXO */
+    .wpp-fixo {
+      position: fixed;
+      bottom: 22px; right: 22px;
+      width: 58px; height: 58px;
+      background: linear-gradient(135deg, #25D366, #1CB954);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      box-shadow: 0 4px 18px rgba(37,211,102,.42);
+      z-index: 999;
+      text-decoration: none;
+      animation: pulse 2.4s infinite;
+    }
+
+    .wpp-fixo svg { width: 28px; height: 28px; }
+
+    @keyframes pulse {
+      0%,100% { box-shadow: 0 4px 18px rgba(37,211,102,.42); }
+      50% { box-shadow: 0 4px 28px rgba(37,211,102,.6), 0 0 0 7px rgba(37,211,102,.1); }
+    }
+
+    /* REVEAL */
+    .rv { opacity: 0; transform: translateY(28px); transition: opacity .65s ease, transform .65s ease; }
+    .rv.on { opacity: 1; transform: translateY(0); }
+
+    /* MOBILE */
+    @media (max-width: 768px) {
+      section { padding: 56px 18px; }
+      nav { padding: 0 18px; }
+      .nav-cta span { display: none; }
+
+      .hero { padding: 90px 18px 64px; }
+      .hero-wrap { grid-template-columns: 1fr; gap: 28px; }
+      .hero-content { text-align: center; }
+      .hero-badge { margin: 0 auto 18px; }
+      .hero h2 { margin: 0 auto 16px; }
+      .hero-sub-crm { justify-content: center; }
+      .hero-chips { justify-content: center; }
+
+      .hero-foto { order: 2; }
+      .hero-content { order: 1; }
+      .hero-foto-frame img, .hero-foto-placeholder { height: 360px; }
+      .hero-foto-frame::before { inset: -10px -10px 0 10px; }
+
+      .float-card.left { bottom: 18px; left: 8px; }
+      .float-card.right { top: 10px; right: 8px; }
+
+      .passos { grid-template-columns: 1fr; gap: 28px; }
+      .passos::before { display: none; }
+
+      .dep-grid { grid-template-columns: 1fr; }
+      .sobre-inner { grid-template-columns: 1fr; }
+      .sobre-foto { display: none; }
+
+      .cond-grid { grid-template-columns: 1fr 1fr; }
+      .dif-grid { grid-template-columns: 1fr 1fr; }
+      .numeros { gap: 28px; }
+
+      .cond-cta { flex-direction: column; text-align: center; }
+    }
+
+    @media (max-width: 420px) {
+      .cond-grid, .dif-grid { grid-template-columns: 1fr; }
+      .hero h1 { font-size: 1.8rem; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    Dra. Polyana Flores
+    <span>Ginecologista · Florianópolis</span>
+  </div>
+  <a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20gostaria%20de%20agendar%20uma%20consulta" class="nav-cta" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+    <span>Agendar Consulta</span>
+  </a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-wrap">
+    <div class="hero-content">
+      <div class="hero-badge">✦ Ginecologista &amp; Obstetra</div>
+      <h1>Ginecologista em <em>Florianópolis</em></h1>
+      <h2>Cuidado integral da saúde feminina em todas as fases da vida.</h2>
+      <p class="hero-sub-crm">Mais de 10 anos dedicados à saúde da mulher · CRM-SC</p>
+      <a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20gostaria%20de%20agendar%20uma%20consulta" class="btn-wpp" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar Consulta
+      </a>
+      <div class="hero-chips">
+        <span class="chip">Pré-natal humanizado</span>
+        <span class="chip">Ginecologia geral</span>
+        <span class="chip">Particular</span>
+        <span class="chip">Florianópolis</span>
+      </div>
+    </div>
+
+    <div class="hero-foto">
+      <div class="hero-foto-frame">
+        <img src="foto-jaleco.jpg" alt="Dra. Polyana Flores — Ginecologista e Obstetra em Florianópolis"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="hero-foto-placeholder" style="display:none">
+          <div class="ini">PF</div>
+          <span>Dra. Polyana Flores</span>
+        </div>
+        <div class="float-card left">
+          <span style="font-size:1.4rem">⭐</span>
+          <div class="ft"><strong>5.0 no Google</strong>pacientes satisfeitas</div>
+        </div>
+        <div class="float-card right">
+          <div class="num">500+</div>
+          <div class="lbl">consultas<br>realizadas</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONDIÇÕES -->
+<section class="condicoes">
+  <div class="container">
+    <div class="tc rv">
+      <div class="label">Estou aqui para te ajudar</div>
+      <h2 class="titulo">O que você pode tratar comigo</h2>
+      <p class="sub">Seja para uma queixa específica, prevenção ou acompanhamento contínuo — ofereço cuidado integral para cada fase da sua vida.</p>
+    </div>
+    <div class="cond-grid rv">
+      <div class="cond-card">
+        <div class="cond-icon">🌸</div>
+        <div class="cond-titulo">Pré-natal Humanizado</div>
+        <div class="cond-desc">Acompanhamento completo e próximo da gestação, do início ao nascimento.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">💛</div>
+        <div class="cond-titulo">Parto Humanizado</div>
+        <div class="cond-desc">Presença e suporte durante o parto, respeitando seus desejos e autonomia.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">🩺</div>
+        <div class="cond-titulo">Cólicas Menstruais Intensas</div>
+        <div class="cond-desc">Investigamos a fundo as causas para aliviar a dor e melhorar sua qualidade de vida.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">🔴</div>
+        <div class="cond-titulo">Sangramentos Anormais</div>
+        <div class="cond-desc">Buscamos a origem do sangramento e tratamos com cuidado e eficiência.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">⚕️</div>
+        <div class="cond-titulo">Endometriose</div>
+        <div class="cond-desc">Acompanhamento especializado com foco no alívio da dor e qualidade de vida.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">🔬</div>
+        <div class="cond-titulo">Disfunções Hormonais</div>
+        <div class="cond-desc">Identificamos desequilíbrios que afetam seu corpo, humor e bem-estar.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">🌿</div>
+        <div class="cond-titulo">Menopausa</div>
+        <div class="cond-desc">Acompanhamento durante a transição hormonal com suporte integral e segurança.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">💊</div>
+        <div class="cond-titulo">Métodos Contraceptivos</div>
+        <div class="cond-desc">Orientação personalizada para o método ideal, respeitando seu estilo de vida.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">🤰</div>
+        <div class="cond-titulo">Gestação de Alto Risco</div>
+        <div class="cond-desc">Cuidado especializado com atenção redobrada para mãe e bebê ficarem bem.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">💞</div>
+        <div class="cond-titulo">Dor Pélvica Crônica</div>
+        <div class="cond-desc">Avaliação cuidadosa para identificar a causa e tratar com efetividade.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">🌱</div>
+        <div class="cond-titulo">Pós-Parto e Recuperação</div>
+        <div class="cond-desc">Suporte e acompanhamento no puerpério, cuidando da mãe em todos os aspectos.</div>
+      </div>
+      <div class="cond-card">
+        <div class="cond-icon">🤱</div>
+        <div class="cond-titulo">Ginecologia Preventiva</div>
+        <div class="cond-desc">Rastreamento, exames preventivos e cuidado contínuo da saúde feminina.</div>
+      </div>
+    </div>
+    <div class="cond-cta rv">
+      <p><strong>Se você se identificou com alguma dessas situações,</strong> a minha consulta pode ser exatamente o que você precisa. Agende agora e comece o cuidado que você merece.</p>
+      <a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20gostaria%20de%20agendar%20uma%20consulta" class="btn-wpp" target="_blank" rel="noopener">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Agendar Consulta
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONEXÃO EMOCIONAL -->
+<section class="conexao">
+  <div class="container rv">
+    <div class="label">Cuidado que transforma</div>
+    <h2 class="titulo">Você merece se sentir plena em todas as fases da sua vida.</h2>
+    <p class="conexao-texto">"Aqui você será tratada com carinho e atenção genuína. Cada consulta é um momento dedicado exclusivamente a você, onde nada passa despercebido — porque quando uma mulher é bem cuidada, tudo ao redor dela floresce."</p>
+    <a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20gostaria%20de%20falar%20com%20voc%C3%AA" class="btn-outline" target="_blank" rel="noopener">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Falar com a Dra. Polyana
+    </a>
+  </div>
+</section>
+
+<!-- COMO FUNCIONA -->
+<section class="como">
+  <div class="container">
+    <div class="tc rv">
+      <div class="label">Jornada da paciente</div>
+      <h2 class="titulo">Como funciona o atendimento</h2>
+      <p class="sub">Cada etapa pensada para que você se sinta acolhida, ouvida e cuidada do início ao fim.</p>
+    </div>
+    <div class="passos rv">
+      <div class="passo">
+        <div class="passo-num">1</div>
+        <h3>Agendamento pelo WhatsApp</h3>
+        <p>Simples e rápido. Nossa equipe responde com carinho e confirma sua consulta.</p>
+      </div>
+      <div class="passo">
+        <div class="passo-num">2</div>
+        <h3>Consulta com escuta ativa</h3>
+        <p>Você é ouvida com atenção total. Sem pressa, sem protocolos frios — só cuidado real.</p>
+      </div>
+      <div class="passo">
+        <div class="passo-num">3</div>
+        <h3>Avaliação e plano personalizado</h3>
+        <p>Exames direcionados e um plano de cuidado feito exclusivamente para o seu caso.</p>
+      </div>
+      <div class="passo">
+        <div class="passo-num">4</div>
+        <h3>Acompanhamento contínuo</h3>
+        <p>Uma médica que conhece seu histórico e estará presente em cada etapa da sua vida.</p>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:52px" class="rv">
+      <a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20gostaria%20de%20agendar%20uma%20consulta" class="btn-wpp" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Quero Agendar Minha Consulta
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- DIFERENCIAIS -->
+<section class="diferenciais">
+  <div class="container">
+    <div class="tc rv">
+      <div class="label">Por que a Dra. Polyana</div>
+      <h2 class="titulo">O que torna o atendimento diferente</h2>
+      <p class="sub">Uma medicina que coloca você no centro — porque é assim que o cuidado deve ser.</p>
+    </div>
+    <div class="dif-grid rv">
+      <div class="dif-card">
+        <div class="dif-icon">🤝</div>
+        <h3>Atendimento Humanizado</h3>
+        <p>Você nunca se sentirá apenas mais uma paciente. Cada consulta é um espaço real de acolhimento.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">👂</div>
+        <h3>Escuta Ativa e Sem Pressa</h3>
+        <p>Tempo dedicado para entender sua história, seus sintomas e o que realmente importa para você.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">🔬</div>
+        <h3>Abordagem Integral</h3>
+        <p>Corpo, mente e emoções — olhamos para você como um todo, não apenas para os sintomas.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">📱</div>
+        <h3>Disponibilidade e Proximidade</h3>
+        <p>Acompanhamento próximo mesmo entre consultas, com suporte quando você precisar.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">💞</div>
+        <h3>Foco na Saúde da Mulher</h3>
+        <p>Especialidade dedicada exclusivamente ao cuidado feminino em todas as fases da vida.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">✨</div>
+        <h3>Plano Personalizado</h3>
+        <p>Nenhuma paciente é igual à outra. Seu tratamento é criado especialmente para você.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">🌸</div>
+        <h3>Ambiente Acolhedor</h3>
+        <p>Consultório pensado para que você se sinta confortável, segura e bem-vinda desde a chegada.</p>
+      </div>
+      <div class="dif-card">
+        <div class="dif-icon">⭐</div>
+        <h3>Experiência Comprovada</h3>
+        <p>Anos de dedicação à ginecologia e obstetrícia, com centenas de pacientes acompanhadas.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPOIMENTOS -->
+<section class="depoimentos">
+  <div class="container">
+    <div class="tc rv">
+      <div class="label">O que as pacientes dizem</div>
+      <h2 class="titulo">Histórias reais de quem já foi cuidada</h2>
+    </div>
+    <div class="numeros rv">
+      <div class="num-item"><div class="n">500+</div><div class="nl">pacientes atendidas</div></div>
+      <div class="num-item"><div class="n">100%</div><div class="nl">dedicação e cuidado</div></div>
+      <div class="num-item"><div class="n">5 ★</div><div class="nl">avaliação no Google</div></div>
+    </div>
+    <div class="dep-grid rv">
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-texto">"Profissional incrível! Me senti acolhida desde a primeira consulta. Ela ouviu tudo o que eu tinha a dizer com paciência e atenção. Finalmente me sinto cuidada de verdade. Recomendo de olhos fechados!"</p>
+        <div class="dep-autora">
+          <div class="dep-avatar">🌸</div>
+          <div><div class="dep-nome">Camila R.</div><div class="dep-desc">Paciente de ginecologia</div></div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-texto">"A Dra. Polyana acompanhou toda a minha gestação com um cuidado que eu jamais esperava. Esteve presente no parto e fez tudo ser muito mais tranquilo. Sou eternamente grata por ter escolhido ela."</p>
+        <div class="dep-autora">
+          <div class="dep-avatar">🤰</div>
+          <div><div class="dep-nome">Fernanda M.</div><div class="dep-desc">Gestante acompanhada</div></div>
+        </div>
+      </div>
+      <div class="dep-card">
+        <div class="dep-stars">★★★★★</div>
+        <p class="dep-texto">"Eu sofria com cólicas intensas há anos sem diagnóstico. Em uma consulta ela identificou o problema, montou um plano e hoje minha qualidade de vida é completamente diferente. Médica extremamente humana e competente."</p>
+        <div class="dep-autora">
+          <div class="dep-avatar">💛</div>
+          <div><div class="dep-nome">Juliana S.</div><div class="dep-desc">Tratamento de endometriose</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center" class="rv">
+      <div class="google-badge">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l3.66-2.84z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/></svg>
+        <span class="gs">★★★★★</span>
+        <span class="gt"><strong>5.0</strong> · Avaliação no Google</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SOBRE / AUTORIDADE -->
+<section class="sobre">
+  <div class="container">
+    <div class="sobre-inner">
+      <div class="sobre-foto rv">
+        <img src="foto-consultorio.jpg" alt="Dra. Polyana Flores"
+          onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="sobre-foto-ph" style="display:none">
+          <span style="font-size:2.5rem">🩺</span>
+          <span>Dra. Polyana Flores</span>
+        </div>
+      </div>
+      <div class="sobre-info rv">
+        <div class="label">Conheça a médica</div>
+        <h2>Dra. Polyana Flores</h2>
+        <div class="esp">Ginecologista · Florianópolis · CRM-SC</div>
+        <ul class="formacao">
+          <li>Médica especialista em Ginecologia e Obstetrícia</li>
+          <li>Residência em Ginecologia e Obstetrícia</li>
+          <li>Especialização em Obstetrícia Humanizada</li>
+          <li>Anos de experiência dedicados exclusivamente à saúde feminina</li>
+          <li>Mais de 500 pacientes acompanhadas com segurança e cuidado</li>
+          <li>Atendimento exclusivamente particular, com tempo real dedicado a você</li>
+          <li>Florianópolis — SC · CRM-SC</li>
+        </ul>
+        <a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20gostaria%20de%20agendar%20uma%20consulta" class="btn-wpp" target="_blank" rel="noopener">
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+          Agendar Minha Consulta
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="container">
+    <div class="tc rv">
+      <div class="label">Dúvidas frequentes</div>
+      <h2 class="titulo">Respostas para as suas principais perguntas</h2>
+      <p class="sub">Tudo o que você precisa saber antes de agendar sua consulta.</p>
+    </div>
+    <div class="faq-lista rv">
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="tog(this)">
+          <h3>Como é a consulta ginecológica?</h3>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">A consulta é um espaço seguro e acolhedor. Você será ouvida com atenção e sem julgamentos. Avaliamos sua saúde de forma completa, respeitando seu ritmo e suas necessidades a cada etapa.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="tog(this)">
+          <h3>Quando devo iniciar o pré-natal?</h3>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">O ideal é iniciar assim que descobrir a gravidez, de preferência até a 12ª semana. Quanto antes, melhor — assim garantimos acompanhamento completo desde o início da gestação.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="tog(this)">
+          <h3>A Dra. Polyana acompanha o parto?</h3>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sim! O acompanhamento inclui presença e suporte no momento do parto. Você chegará a esse momento com uma médica que já conhece toda a sua história e que estará ao seu lado.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="tog(this)">
+          <h3>Atende gestação de alto risco?</h3>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">Sim. A Dra. Polyana possui formação e experiência para acompanhar gestações de alto risco com atenção especializada, exames direcionados e todo suporte necessário.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="tog(this)">
+          <h3>Quanto tempo dura a consulta?</h3>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">As consultas têm duração adequada para cada necessidade. A primeira consulta costuma ser mais longa para que possamos entender toda a sua história com atenção e cuidado.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="tog(this)">
+          <h3>Atende por convênio ou apenas particular?</h3>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">O atendimento é particular, o que permite dedicar o tempo necessário a cada paciente sem limitações de convênio. Entre em contato para saber sobre valores e formas de pagamento.</div></div>
+      </div>
+
+      <div class="faq-item">
+        <div class="faq-q" onclick="tog(this)">
+          <h3>Como agendar a primeira consulta?</h3>
+          <div class="faq-ico">+</div>
+        </div>
+        <div class="faq-a"><div class="faq-a-inner">É simples! Clique no botão "Agendar Consulta" ou envie uma mensagem pelo WhatsApp. Nossa equipe responde rapidamente e confirma o melhor horário para você.</div></div>
+      </div>
+
+    </div>
+
+    <div style="text-align:center;margin-top:40px" class="rv">
+      <p style="font-size:.95rem;color:var(--medio);margin-bottom:20px">Ainda tem dúvidas? Vamos conversar!</p>
+      <a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20tenho%20uma%20d%C3%BAvida" class="btn-wpp" target="_blank" rel="noopener">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+        Falar no WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-final">
+  <div class="container rv" style="position:relative;z-index:1">
+    <div class="label">Dê o primeiro passo</div>
+    <h2 class="titulo">Você merece cuidado de verdade — em todas as fases da vida.</h2>
+    <p class="desc">Agende sua consulta e tenha ao seu lado uma ginecologista e obstetra que realmente se importa com você.</p>
+    <a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20gostaria%20de%20agendar%20minha%20consulta" class="btn-wpp" target="_blank" rel="noopener">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+      Agendar pelo WhatsApp
+    </a>
+    <p class="sub2">Resposta rápida · Atendimento humanizado · Florianópolis</p>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:6px;opacity:.4;font-size:10.5px">© 2026 Dra. Polyana Flores — Ginecologista &amp; Obstetra · Florianópolis · Todos os direitos reservados</p>
+  <p>Criado por <a href="https://wa.me/5544991722172">Andrey Miranda</a> · (44) 99172-2172</p>
+</footer>
+
+<!-- WPP FIXO -->
+<a href="https://wa.me/5500000000000?text=Ol%C3%A1%20Dra.%20Polyana%2C%20gostaria%20de%20agendar%20uma%20consulta" class="wpp-fixo" target="_blank" rel="noopener" title="Agendar pelo WhatsApp">
+  <svg viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
+</a>
+
+<script>
+  function tog(btn) {
+    const item = btn.parentElement;
+    const open = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(e => e.classList.remove('open'));
+    if (!open) item.classList.add('open');
+  }
+
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); obs.unobserve(e.target); } });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.rv').forEach(el => obs.observe(el));
+</script>
+
+</body>
+</html>
